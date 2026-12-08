@@ -37,8 +37,11 @@ FAILURE_CLASSES = {
 }
 
 def load_models():
-    s1_model = joblib.load("stage1_gb_model.pkl") if os.path.exists("stage1_gb_model.pkl") else None
-    s2_model = joblib.load("stage2_rf_model.pkl") if os.path.exists("stage2_rf_model.pkl") else None
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    s1_path = os.path.join(base_dir, "stage1_gb_model.pkl")
+    s2_path = os.path.join(base_dir, "stage2_rf_model.pkl")
+    s1_model = joblib.load(s1_path) if os.path.exists(s1_path) else None
+    s2_model = joblib.load(s2_path) if os.path.exists(s2_path) else None
     return s1_model, s2_model
 
 def prepare_features(df):
